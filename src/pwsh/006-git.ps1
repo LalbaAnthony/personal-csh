@@ -46,6 +46,10 @@ function gsccy {
     npx -y @lalba-anthony/git-companion crawl -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -c "powershell -NoLogo -NonInteractive -Command ccom" -y
 }
 
+function gst {
+    npx -y @lalba-anthony/git-companion stray -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -b main -b master
+}
+
 function gitign {
     param($params)
 
