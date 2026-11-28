@@ -1,7 +1,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$Repo   = "LalbaAnthony/common-shell"
+$Repo   = "LalbaAnthony/personal-csh"
 $Branch = "main"
 
 $SrcUrl      = "https://raw.githubusercontent.com/$Repo/$Branch/src/pwsh"

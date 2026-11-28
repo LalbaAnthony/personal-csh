@@ -113,13 +113,13 @@ powershell.exe -NoProfile -File .github/scripts/check-syntax-pwsh.ps1
 Install / uninstall (these modify the invoking user's home directory, shell profile and login items — see Gotchas before running):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/install.sh)
-bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/uninstall.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/uninstall.sh)
 ```
 
 ```powershell
-irm https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/install.ps1 | iex
-irm https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/uninstall.ps1 | iex
 ```
 
 Beyond enabling the hooks, no setup, build, run/dev, test, format, or typecheck commands exist in this repository.
