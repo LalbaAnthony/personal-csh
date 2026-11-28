@@ -1,7 +1,9 @@
 * text=auto
-*.ps1 text eol=crlf
-*.sh text eol=lf
-# Read line-by-line by both installers; keep it LF everywhere.
-manifest.txt text eol=lf
 # Git hooks have no extension and run under bash, Git for Windows included.
 .githooks/* text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.md text eol=lf
+# Read line-by-line by both installers; keep it LF everywhere.
+manifest.txt text eol=lf
