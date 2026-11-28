@@ -13,10 +13,10 @@ Useful aliases and functions to boost your productivity in the terminal.
 
 ```sh
 # Install or Update
-bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/install.sh)
 
 # Uninstall
-bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/uninstall.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/uninstall.sh)
 ```
 
 ### PowerShell
@@ -28,10 +28,10 @@ $null > $PROFILE
 
 ```powershell
 # Install or Update
-irm https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/install.ps1 | iex
 
 # Uninstall
-irm https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/uninstall.ps1 | iex
 ```
 
 ### Run at login
@@ -53,7 +53,7 @@ export CSH_WEB_USER=apache
 ```sh
 rm -f ~/.bashrc_extra # Remove the old bashrc_extra file
 sed -i '0,/bashrc_extra/{/bashrc_extra/d;}' ~/.bashrc # Remove the old hook
-bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/install.sh) # Brand new install
+bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/install.sh) # Brand new install
 ```
 
 ### PowerShell
@@ -61,7 +61,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/LalbaAnthony/common-shell/ma
 ```powershell
 $ExtraFile = Join-Path $HOME "profile_extra.ps1" ; if (Test-Path $ExtraFile) { Remove-Item -Path $ExtraFile -Force } # Remove the old profile_extra.ps1 file
 (Get-Content $PROFILE) -notmatch 'profile_extra.ps1' | Set-Content $PROFILE # Remove the old hook
-irm https://raw.githubusercontent.com/LalbaAnthony/common-shell/main/scripts/install.ps1 | iex # Brand new install
+irm https://raw.githubusercontent.com/LalbaAnthony/personal-csh/main/scripts/install.ps1 | iex # Brand new install
 ``` 
 
 ## 📂 Layout
