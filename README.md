@@ -1,4 +1,4 @@
-# Common Shell
+# Personal Common Shell
 
 Useful aliases and functions to boost your productivity in the terminal.
 
