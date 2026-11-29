@@ -5,7 +5,16 @@ function ccusage { npx -y ccusage@latest }
 
 function ccu { 
     Start-Process 'https://claude.ai/new#settings/usage'
-} 
+}
+
+function cctn {
+    claude -continue
+}
+
+function pwclean {
+    Get-ChildItem -LiteralPath .playwright-mcp -Force -ErrorAction SilentlyContinue |
+        Remove-Item -Recurse -Force
+}
 
 function cscratchpad {
 Get-ChildItem "$env:TEMP\claude" -Recurse -File -ErrorAction SilentlyContinue |
@@ -16,11 +25,6 @@ Get-ChildItem "$env:TEMP\claude" -Recurse -File -ErrorAction SilentlyContinue |
         @{n='Session';e={ ($_.FullName -split '\\claude\\')[1].Split('\')[1].Substring(0,8) }},
         Name, Length, FullName |
     Format-Table -AutoSize
-}
-
-function pwclean {
-    Get-ChildItem -LiteralPath .playwright-mcp -Force -ErrorAction SilentlyContinue |
-        Remove-Item -Recurse -Force
 }
 
 function ccom {

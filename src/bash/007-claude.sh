@@ -11,6 +11,14 @@ ccu() {
     xopen 'https://claude.ai/new#settings/usage'
 }
 
+cctn() {
+    claude -continue
+}
+
+pwclean() {
+    find .playwright-mcp -mindepth 1 -delete
+}
+
 cscratchpad() {
     # list the 30 most recently modified files across all Claude Code scratchpads
     local base="${TMPDIR:-${TEMP:-/tmp}}/claude"
@@ -31,10 +39,6 @@ cscratchpad() {
                 printf "%s\t%s\t%s\t%s\t%s\t%s\n", substr($2, 1, 19), p[1], substr(p[2], 1, 8), p[n], $4, $5
             }'
     } | column -t -s $'\t'
-}
-
-pwclean() {
-    find .playwright-mcp -mindepth 1 -delete
 }
 
 ccom() {
