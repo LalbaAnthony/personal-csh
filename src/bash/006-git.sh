@@ -35,19 +35,19 @@ gacpcy () {
 }
 
 gsc () {
-    npx -y @lalba-anthony/git-companion crawl -r ~/.claude -f 0:~/projects -f 1:/var/www
+    npx -y @lalba-anthony/git-companion crawl -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www
 }
 
 gscc () {
-    GC_CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion crawl -r ~/.claude -f 0:~/projects -f 1:/var/www -c 'bash -c "$GC_CCOM"'
+    GC_CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion crawl -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -c 'bash -c "$GC_CCOM"'
 }
 
 gsccy () {
-    GC_CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion crawl -r ~/.claude -f 0:~/projects -f 1:/var/www -c 'bash -c "$GC_CCOM"' -y
+    GC_CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion crawl -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -c 'bash -c "$GC_CCOM"' -y
 }
 
 gst () {
-    npx -y @lalba-anthony/git-companion stray -r ~/.claude -f 0:~/projects -f 1:/var/www -b main -b master
+    npx -y @lalba-anthony/git-companion stray -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -b main -b master
 }
 
 gitign () {
