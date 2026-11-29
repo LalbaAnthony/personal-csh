@@ -13,6 +13,10 @@ txk()  { tmux kill-session ${1:+-t "$1"}; }  # kill current or named session
 
 # Tab completion on session names
 _tx_sessions() {
-    COMPREPLY=($(compgen -W "$(tmux ls -F '#S' 2>/dev/null)" -- "${COMP_WORDS[COMP_CWORD]}"))
+    COMPREPLY=()
+    local session
+    while IFS= read -r session; do
+        COMPREPLY+=("$session")
+    done < <(compgen -W "$(tmux ls -F '#S' 2>/dev/null)" -- "${COMP_WORDS[COMP_CWORD]}")
 }
 complete -F _tx_sessions txa txna txk
