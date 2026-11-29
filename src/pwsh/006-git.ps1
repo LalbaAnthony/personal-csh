@@ -50,6 +50,10 @@ function gst {
     npx -y @lalba-anthony/git-companion stray -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -b main -b master
 }
 
+function guh {
+    npx -y @lalba-anthony/git-companion unhooked -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -p .githooks -p .hooks
+}
+
 function gitign {
     param($params)
 

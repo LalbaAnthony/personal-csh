@@ -50,6 +50,10 @@ gst () {
     npx -y @lalba-anthony/git-companion stray -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -b main -b master
 }
 
+guh () {
+    npx -y @lalba-anthony/git-companion unhooked -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -p .githooks -p .hooks
+}
+
 gitign () {
     npx -y @lalba-anthony/git-companion ignore $1
 }
