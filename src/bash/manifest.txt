@@ -34,5 +34,6 @@
 103-certbot.sh
 104-php.sh
 105-laravel.sh
+106-tmux.sh
 109-wordpress.sh
 110-ssh.sh
