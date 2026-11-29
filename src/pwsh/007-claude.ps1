@@ -8,7 +8,7 @@ function ccu {
 }
 
 function cctn {
-    claude -continue
+    claude --continue
 }
 
 function pwclean {

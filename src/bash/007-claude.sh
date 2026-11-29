@@ -12,7 +12,7 @@ ccu() {
 }
 
 cctn() {
-    claude -continue
+    claude --continue
 }
 
 pwclean() {
