@@ -1,7 +1,10 @@
-function cc { claude }
 function ccinstall { npm install -g @anthropic-ai/claude-code }
 function ccgo { Set-Location "$HOME\.claude" }
 function ccusage { npx -y ccusage@latest }
+
+function cc {
+    claude @args # First argument is the initial prompt of the session
+}
 
 function ccu { 
     Start-Process 'https://claude.ai/new#settings/usage'
