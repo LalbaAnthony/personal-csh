@@ -133,6 +133,7 @@ devs() {
     # preset table: one line per preset, same position in both arrays
     local names=() cmds=()
     names+=("nuxt-wp-php7.4");                cmds+=("${setphp}7.4 && ${setnode}22 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-nuxt-wp-php74.conf && $a2restart")
+    names+=("nuxt-wp-php8.2");                cmds+=("${setphp}8.2 && ${setnode}22 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-nuxt-wp-php82.conf && $a2restart")
     names+=("nuxt-wp-php8.3");                cmds+=("${setphp}8.3 && ${setnode}22 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-nuxt-wp-php83.conf && $a2restart")
     names+=("nuxt-wp-php8.5");                cmds+=("${setphp}8.5 && ${setnode}22 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-nuxt-wp-php85.conf && $a2restart")
     names+=("nuxt-wp-php8.6");                cmds+=("${setphp}8.6 && ${setnode}22 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-nuxt-wp-php86.conf && $a2restart")
@@ -142,6 +143,7 @@ devs() {
     names+=("ample-php5.6");                  cmds+=("${setphp}5.6 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-ample-php56.conf && $a2restart")
     names+=("ample-php7.0");                  cmds+=("${setphp}7.0 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-ample-php70.conf && $a2restart")
     names+=("ample-php7.4");                  cmds+=("${setphp}7.4 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-ample-php74.conf && $a2restart")
+    names+=("ample-php8.2");                  cmds+=("${setphp}8.2 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-ample-php82.conf && $a2restart")
     names+=("ample-php8.3");                  cmds+=("${setphp}8.3 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-ample-php83.conf && $a2restart")
     names+=("ample-php8.4");                  cmds+=("${setphp}8.4 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-ample-php84.conf && $a2restart")
     names+=("ample-php8.5");                  cmds+=("${setphp}8.5 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-ample-php85.conf && $a2restart")
@@ -156,6 +158,7 @@ devs() {
     names+=("quasar-noback-php8.6-node18");   cmds+=("${setphp}8.6 && ${setnode}18 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-quasar-noback-php86.conf && $a2restart")
     names+=("quasar-noback-php8.6-node22");   cmds+=("${setphp}8.6 && ${setnode}22 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-quasar-noback-php86.conf && $a2restart")
     names+=("temporary-ouranos");             cmds+=("${setphp}8.3 && ${setnode}22 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-temporary-ouranos.conf && $a2restart")
+    names+=("wordpress-php8.2");              cmds+=("${setphp}8.2 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-wordpress-php82.conf && $a2restart")
     names+=("wordpress-php8.3");              cmds+=("${setphp}8.3 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-wordpress-php83.conf && $a2restart")
     names+=("wordpress-php8.5");              cmds+=("${setphp}8.5 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-wordpress-php85.conf && $a2restart")
     names+=("wordpress-php8.6");              cmds+=("${setphp}8.6 && ${setnode}24 && $a2disall && $a2endefaultdev && $a2enmaildev && sudo a2ensite dev-111-wordpress-php86.conf && $a2restart")
