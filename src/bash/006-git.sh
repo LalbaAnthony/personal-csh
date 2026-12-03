@@ -26,12 +26,16 @@ gacp () {
     fi
 }
 
+gsw () {
+    npx -y @lalba-anthony/git-companion watch -i 2
+}
+
 gacpc () {
-    GC_CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion acp -c 'bash -c "$GC_CCOM"'
+    CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion acp -c 'bash -c "$CCOM"'
 }
 
 gacpcy () {
-    GC_CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion acp -c 'bash -c "$GC_CCOM"' -y
+    CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion acp -c 'bash -c "$CCOM"' -y
 }
 
 gsc () {
@@ -39,11 +43,11 @@ gsc () {
 }
 
 gscc () {
-    GC_CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion crawl -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -c 'bash -c "$GC_CCOM"'
+    CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion crawl -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -c 'bash -c "$CCOM"'
 }
 
 gsccy () {
-    GC_CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion crawl -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -c 'bash -c "$GC_CCOM"' -y
+    CCOM="$(declare -f ccom); ccom" npx -y @lalba-anthony/git-companion crawl -r ~/.claude -r ~/.tmux/plugins/tpm -f 0:~/projects -f 1:/var/www -c 'bash -c "$CCOM"' -y
 }
 
 gst () {

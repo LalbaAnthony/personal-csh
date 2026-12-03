@@ -26,6 +26,10 @@ function gacp {
     }
 }
 
+function gsw {
+    npx -y @lalba-anthony/git-companion watch -i 2
+}
+
 function gacpc {
     npx -y @lalba-anthony/git-companion acp -c "powershell -NoLogo -NonInteractive -Command ccom"
 }
