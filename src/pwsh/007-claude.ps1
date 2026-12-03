@@ -14,6 +14,10 @@ function cctn {
     claude --continue
 }
 
+function ccr {
+    claude --resume
+}
+
 function pwclean {
     Get-ChildItem -LiteralPath .playwright-mcp -Force -ErrorAction SilentlyContinue |
         Remove-Item -Recurse -Force

@@ -18,6 +18,10 @@ cctn() {
     claude --continue
 }
 
+ccr() {
+    claude --resume
+}
+
 pwclean() {
     find .playwright-mcp -mindepth 1 -delete
 }
