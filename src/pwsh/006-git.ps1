@@ -39,27 +39,27 @@ function gacpcy {
 }
 
 function gsc {
-    npx -y @lalba-anthony/git-companion crawl -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets
+    npx -y @lalba-anthony/git-companion crawl -f 0:~/projects -f 2:~/Desktop/Projets
 }
 
 function gscc {
-    npx -y @lalba-anthony/git-companion crawl -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -c "powershell -NoLogo -NonInteractive -Command ccom"
+    npx -y @lalba-anthony/git-companion crawl -f 0:~/projects -f 2:~/Desktop/Projets -c "powershell -NoLogo -NonInteractive -Command ccom"
 }
 
 function gsccy {
-    npx -y @lalba-anthony/git-companion crawl -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -c "powershell -NoLogo -NonInteractive -Command ccom" -y
+    npx -y @lalba-anthony/git-companion crawl -f 0:~/projects -f 2:~/Desktop/Projets -c "powershell -NoLogo -NonInteractive -Command ccom" -y
 }
 
 function gst {
-    npx -y @lalba-anthony/git-companion stray -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -b main -b master
+    npx -y @lalba-anthony/git-companion stray -f 0:~/projects -f 2:~/Desktop/Projets -b main -b master
 }
 
 function guh {
-    npx -y @lalba-anthony/git-companion unhooked -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -p .githooks -p .hooks
+    npx -y @lalba-anthony/git-companion unhooked -f 0:~/projects -f 2:~/Desktop/Projets -p .githooks -p .hooks
 }
 
 function guhf {
-    npx -y @lalba-anthony/git-companion unhooked -r ~/.claude -f 0:~/projects -f 2:~/Desktop/Projets -p .githooks -p .hooks --fix
+    npx -y @lalba-anthony/git-companion unhooked -f 0:~/projects -f 2:~/Desktop/Projets -p .githooks -p .hooks --fix
 }
 
 function gitign {
