@@ -10,7 +10,7 @@ mdclean () {
 }
 
 fzc () {
-    python -m filezilla_companion
+    python -m filezilla_companion || filezilla-companion
 }
 
 md2docx () {
