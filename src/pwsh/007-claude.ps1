@@ -79,7 +79,7 @@ function ccom {
     }
 
     # Lockfiles and minified assets carry no intent worth describing
-    $exclude = @('--', '.', ':(exclude)*lock*', ':(exclude)*.min.*')
+    $exclude = @('--', '.', ':(exclude)*.min.*')
 
     # Every git call discards stderr (on Windows, git diff warns about line endings
     # there) and is judged by its exit code instead.

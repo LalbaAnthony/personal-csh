@@ -80,7 +80,7 @@ ccom() {
     fi
 
     # Lockfiles and minified assets carry no intent worth describing
-    local exclude=(-- . ':(exclude)*lock*' ':(exclude)*.min.*')
+    local exclude=(-- . ':(exclude)*.min.*')
 
     # Every git call discards stderr (on Windows, git diff warns about line endings
     # there) and is judged by its exit status instead.
