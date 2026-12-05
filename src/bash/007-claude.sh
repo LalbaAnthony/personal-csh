@@ -52,13 +52,17 @@ ccom() {
     # Suggest a commit message using Claude Code (headless mode). Describes the staged
     # diff when something is staged, otherwise the whole working tree including
     # untracked files, so 'git add' is not required.
+    # The instructions live in the 'git:commit-message' skill (plugin 'git' of the
+    # LalbaAnthony/ai-skills marketplace); ccom fails when that skill is not loaded.
+    # Requires jq to read Claude Code's JSON output.
     # Built for pipelines: on success, stdout carries the one-line message and nothing
     # else is written anywhere. On failure, stdout stays empty, stderr gets exactly one
     # 'ccom: <reason>' line and the status is 1. git warnings and Claude Code notices
     # are discarded, never replayed.
     #   ccom
     #   ccom | git commit -F -
-    local diff scope untracked file log prompt raw msg status
+    local skill='git:commit-message'
+    local diff scope untracked file log prompt raw status init result text msg
 
     if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         echo "ccom: not a git repository." >&2
@@ -67,6 +71,11 @@ ccom() {
 
     if ! command -v claude >/dev/null 2>&1; then
         echo "ccom: Claude Code CLI not found in PATH." >&2
+        return 1
+    fi
+
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "ccom: jq not found in PATH." >&2
         return 1
     fi
 
@@ -116,31 +125,58 @@ ccom() {
     # Recent history to match the repo's existing style; empty on an unborn HEAD
     log=$(git log --oneline -10 2>/dev/null)
 
+    # A slash command at the very start of the prompt loads the skill without leaving
+    # it to the model. Claude Code appends piped stdin to the prompt after a newline,
+    # and passes everything after the skill name, the diff included, as the skill's
+    # arguments
     prompt=$(cat <<EOF
-Write one commit message for the diff provided on stdin, which covers the $scope.
-Format: Conventional Commits, type(scope): subject, imperative mood, max 72 chars, English.
-Match the style of the recent history below when it is consistent.
-Output only the message, on a single line, no quotes, no code fences, no explanation.
-Never use double quotes anywhere in the message; quote names or values with single quotes instead.
+/$skill
+The diff below covers the $scope.
 
 Recent history:
 $log
+
+Diff:
 EOF
 )
 
-    # Claude Code prints startup notices (e.g. the sandbox warning) on stderr. The
-    # group discards them, and a broken-pipe error from printf too
-    raw=$({ printf '%s\n' "$diff" | claude -p --model haiku "$prompt"; } 2>/dev/null)
+    # stream-json (which needs --verbose in print mode) is the only output format
+    # that reports the loaded skills. Claude Code prints startup notices (e.g. the
+    # sandbox warning) on stderr. The group discards them, and a broken-pipe error
+    # from printf too
+    raw=$({ printf '%s\n' "$diff" | claude -p --model haiku --output-format stream-json --verbose "$prompt"; } 2>/dev/null)
     status=$?
+
+    # One JSON event per line; 'fromjson?' skips any line that is not one.
+    # An unknown /name is answered by Claude Code itself, without querying the model,
+    # so the init event's skill list is what tells a missing skill apart
+    init=$(printf '%s\n' "$raw" | jq -R -c 'fromjson? | select(.type == "system" and .subtype == "init")' 2>/dev/null)
+    if [ -n "$init" ] && ! printf '%s\n' "$init" | jq -r '.skills[]?' 2>/dev/null | tr -d '\r' | grep -qxF "$skill"; then
+        echo "ccom: skill '$skill' not found (plugin 'git' of the ai-skills marketplace)." >&2
+        return 1
+    fi
+
     if [ "$status" -ne 0 ]; then
         echo "ccom: Claude Code failed (exit $status)." >&2
         return 1
     fi
 
+    if [ -z "$init" ]; then
+        echo "ccom: Claude Code did not report its loaded skills." >&2
+        return 1
+    fi
+
+    result=$(printf '%s\n' "$raw" | jq -R -c 'fromjson? | select(.type == "result")' 2>/dev/null | tail -n 1)
+    if [ -z "$result" ] || [ "$(printf '%s\n' "$result" | jq -r '.is_error' 2>/dev/null | tr -d '\r')" != "false" ]; then
+        echo "ccom: Claude Code returned an error result." >&2
+        return 1
+    fi
+    text=$(printf '%s\n' "$result" | jq -r '.result // ""' 2>/dev/null)
+
     # Keep the first line shaped like a Conventional Commits subject: drops code
-    # fences, blank lines and any preamble Claude adds despite the prompt. Double
-    # quotes become single quotes whatever the prompt obtained
-    msg=$(printf '%s\n' "$raw" |
+    # fences, blank lines and any preamble Claude adds despite the skill. Double
+    # quotes become single quotes whatever the skill obtained
+    msg=$(printf '%s\n' "$text" |
         tr -d '\r' |
         sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e "s/\"/'/g" |
         grep -E -m 1 '^[a-z]+(\([^()]+\))?!?: [^[:space:]]')

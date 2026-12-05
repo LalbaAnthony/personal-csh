@@ -206,7 +206,8 @@ To exercise an installer end to end without touching your own home directory, se
   - `lint-bash.sh` requires a **running** Docker daemon by default. Set `SHELLCHECK_BIN=/path/to/shellcheck` to use a local binary instead (results only match CI if the version matches). Overrides: `SHELLCHECK_VERSION`, `SHELLCHECK_SEVERITY` (default `warning`).
   - `lint-pwsh.ps1` installs PSScriptAnalyzer to `CurrentUser` scope when the pinned version is not already present. Override the pin with `-Version` or `$env:PSSA_VERSION`.
   - `check-all.sh` (and so the hooks) needs a running Docker daemon, plus `pwsh` — or, on Windows, `powershell.exe`. On Windows it must run under Git Bash; Git for Windows runs the hooks there itself.
-- The profiles call many external CLIs (`docker`, `git`, `curl`, `php`, `composer`, `artisan`, `wp`, `npm`, `yarn`, `npx`, `python`, `claude`, `certbot`, `openssl`, `mysql`). None are validated at source time; individual commands fail if the tool is missing.
+- The profiles call many external CLIs (`docker`, `git`, `curl`, `php`, `composer`, `artisan`, `wp`, `npm`, `yarn`, `npx`, `python`, `claude`, `jq`, `certbot`, `openssl`, `mysql`). None are validated at source time; individual commands fail if the tool is missing.
+- `ccom` (`007-claude`) holds no prompt of its own: it invokes the `git:commit-message` skill (skill `commit-message` of plugin `git`, marketplace `LalbaAnthony/ai-skills`) and fails with `ccom: skill 'git:commit-message' not found` when that skill is not loaded. It checks the `skills` list of Claude Code's `stream-json` init event, so the Bash side also needs `jq`. The installers install neither the plugin nor `jq`: every machine that runs `ccom`, `gacpc` or `gscc` needs `claude plugin install git --marketplace LalbaAnthony/ai-skills` once.
 
 ## Gotchas
 

@@ -40,6 +40,8 @@ function ccom {
         Suggest a commit message using Claude Code (headless mode). Describes the staged
         diff when something is staged, otherwise the whole working tree including
         untracked files, so 'git add' is not required.
+        The instructions live in the 'git:commit-message' skill (plugin 'git' of the
+        LalbaAnthony/ai-skills marketplace); ccom fails when that skill is not loaded.
         Built for pipelines: on success, the output stream carries the one-line message
         and nothing else is written anywhere. On failure, nothing is output, stderr gets
         exactly one 'ccom: <reason>' line and $LASTEXITCODE is 1. git warnings and
@@ -51,6 +53,8 @@ function ccom {
     # 5.1 wraps redirected native stderr in ErrorRecords, which a caller's 'Stop'
     # preference would make fatal. Function scope only
     $ErrorActionPreference = 'Continue'
+
+    $skill = 'git:commit-message'
 
     [Console]::OutputEncoding = [Text.Encoding]::UTF8
     $OutputEncoding = [Text.Encoding]::UTF8
@@ -123,29 +127,67 @@ function ccom {
     # Recent history to match the repo's existing style; empty on an unborn HEAD
     $log = (git log --oneline -10 2>$null) -join "`n"
 
+    # A slash command at the very start of the prompt loads the skill without leaving
+    # it to the model. Claude Code appends piped stdin to the prompt after a newline,
+    # and passes everything after the skill name, the diff included, as the skill's
+    # arguments
     $prompt = @"
-Write one commit message for the diff provided on stdin, which covers the $scope.
-Format: Conventional Commits, type(scope): subject, imperative mood, max 72 chars, English.
-Match the style of the recent history below when it is consistent.
-Output only the message, on a single line, no quotes, no code fences, no explanation.
-Never use double quotes anywhere in the message; quote names or values with single quotes instead.
+/$skill
+The diff below covers the $scope.
 
 Recent history:
 $log
+
+Diff:
 "@
 
-    # Claude Code prints startup notices (e.g. the sandbox warning) on stderr: discard them
-    $out = $diff | claude -p --model haiku $prompt 2>$null
+    # stream-json (which needs --verbose in print mode) is the only output format
+    # that reports the loaded skills. Claude Code prints startup notices (e.g. the
+    # sandbox warning) on stderr: discard them
+    $out = $diff | claude -p --model haiku --output-format stream-json --verbose $prompt 2>$null
     $claudeExit = $LASTEXITCODE
+
+    # One JSON event per line
+    $events = @()
+    foreach ($line in $out) {
+        try {
+            $events += "$line" | ConvertFrom-Json -ErrorAction Stop
+        } catch {
+            # Not an event: nothing but events matters on this stream
+            continue
+        }
+    }
+
+    # An unknown /name is answered by Claude Code itself, without querying the model,
+    # so the init event's skill list is what tells a missing skill apart
+    $init = $events |
+        Where-Object { $_.type -eq 'system' -and $_.subtype -eq 'init' } |
+        Select-Object -First 1
+    if ($init -and -not (@($init.skills) -ccontains $skill)) {
+        & $fail "skill '$skill' not found (plugin 'git' of the ai-skills marketplace)."
+        return
+    }
+
     if ($claudeExit -ne 0) {
         & $fail "Claude Code failed (exit $claudeExit)."
         return
     }
 
+    if (-not $init) {
+        & $fail 'Claude Code did not report its loaded skills.'
+        return
+    }
+
+    $result = $events | Where-Object { $_.type -eq 'result' } | Select-Object -Last 1
+    if (-not $result -or $result.is_error -ne $false) {
+        & $fail 'Claude Code returned an error result.'
+        return
+    }
+
     # Keep the first line shaped like a Conventional Commits subject: drops code
-    # fences, blank lines and any preamble Claude adds despite the prompt. Double
-    # quotes become single quotes whatever the prompt obtained
-    $msg = $out |
+    # fences, blank lines and any preamble Claude adds despite the skill. Double
+    # quotes become single quotes whatever the skill obtained
+    $msg = ("$($result.result)" -split "`r?`n") |
         ForEach-Object { "$_".Trim().Replace('"', "'") } |
         Where-Object { $_ -cmatch '^[a-z]+(\([^()]+\))?!?: \S' } |
         Select-Object -First 1
