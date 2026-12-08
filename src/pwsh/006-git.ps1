@@ -27,7 +27,7 @@ function gacp {
 }
 
 function gsw {
-    npx -y @lalba-anthony/git-companion watch -i 2
+    npx -y @lalba-anthony/git-companion watch -i 5
 }
 
 function gacpc {
