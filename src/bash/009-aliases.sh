@@ -13,6 +13,10 @@ fzc () {
     python -m filezilla_companion || filezilla-companion
 }
 
+fzcc () {
+    python -m filezilla_companion --connect || filezilla-companion --connect
+}
+
 mdf() {
     npx -y prettier@3 --write "*.md"
 }

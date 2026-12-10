@@ -14,6 +14,10 @@ function fzc {
     python -m filezilla_companion
 }
 
+function fzcc {
+    python -m filezilla_companion --connect
+}
+
 function md2docx {
     npx -y prettier@3 --write "*.md"
 }
