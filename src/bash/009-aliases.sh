@@ -13,6 +13,10 @@ fzc () {
     python -m filezilla_companion || filezilla-companion
 }
 
+mdf() {
+    npx -y prettier@3 --write "*.md"
+}
+
 md2docx () {
     if [ -z "$1" ]; then
         echo "Usage: md2docx <path>"

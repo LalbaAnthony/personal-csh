@@ -15,6 +15,10 @@ function fzc {
 }
 
 function md2docx {
+    npx -y prettier@3 --write "*.md"
+}
+
+function md2docx {
     param($path)
 
     if (-not $path) {
