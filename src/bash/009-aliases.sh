@@ -18,7 +18,7 @@ fzcc () {
 }
 
 mdf() {
-    npx -y prettier@3 --write "*.md"
+    npx -y prettier@3 --write "**/*.md"
 }
 
 md2docx () {

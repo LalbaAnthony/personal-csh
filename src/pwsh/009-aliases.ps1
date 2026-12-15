@@ -19,7 +19,7 @@ function fzcc {
 }
 
 function md2docx {
-    npx -y prettier@3 --write "*.md"
+    npx -y prettier@3 --write "**/*.md"
 }
 
 function md2docx {
