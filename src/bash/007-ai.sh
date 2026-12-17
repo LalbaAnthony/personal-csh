@@ -1,6 +1,12 @@
 # shellcheck shell=bash
 # shellcheck disable=SC1091,SC2034,SC2142,SC2154
 
+alias ocinstall='npm install -g @opencode/cli'
+
+oc() {
+    opencode "$@" # First argument is the initial prompt of the session
+}
+
 alias ccinstall='npm install -g @anthropic-ai/claude-code'
 alias ccgo='cd ~/.claude'
 alias ccusage='npx -y ccusage@latest'

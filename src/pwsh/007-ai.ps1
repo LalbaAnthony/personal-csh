@@ -1,3 +1,9 @@
+function ocinstall { npm install -g @opencode/cli }
+
+function oc {
+    opencode @args # First argument is the initial prompt of the session
+}
+
 function ccinstall { npm install -g @anthropic-ai/claude-code }
 function ccgo { Set-Location "$HOME\.claude" }
 function ccusage { npx -y ccusage@latest }

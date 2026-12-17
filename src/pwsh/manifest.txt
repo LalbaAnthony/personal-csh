@@ -22,7 +22,7 @@
 004-python.ps1
 005-node.ps1
 006-git.ps1
-007-claude.ps1
+007-ai.ps1
 008-docker.ps1
 009-aliases.ps1
 010-env.ps1

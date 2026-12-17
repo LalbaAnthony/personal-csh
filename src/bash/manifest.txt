@@ -22,7 +22,7 @@
 004-python.sh
 005-node.sh
 006-git.sh
-007-claude.sh
+007-ai.sh
 008-docker.sh
 009-aliases.sh
 010-env.sh
