@@ -24,6 +24,21 @@ function ccr {
     claude --resume
 }
 
+function cclater {
+    # Wait <seconds>, then continue the most recent conversation of the current
+    # directory in headless mode with <prompt>
+    #   cclater 1800 "Continue the work in progress"
+    param($seconds, $prompt)
+
+    if ("$seconds" -notmatch '^[0-9]+$' -or -not $prompt -or $args.Count -gt 0) {
+        Write-Host "Usage: cclater <seconds> <prompt>"
+        return
+    }
+
+    Start-Sleep -Seconds ([int]$seconds)
+    claude --continue -p $prompt
+}
+
 function pwclean {
     Get-ChildItem -LiteralPath .playwright-mcp -Force -ErrorAction SilentlyContinue |
         Remove-Item -Recurse -Force

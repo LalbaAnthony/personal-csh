@@ -28,6 +28,18 @@ ccr() {
     claude --resume
 }
 
+cclater() {
+    # Wait <seconds>, then continue the most recent conversation of the current
+    # directory in headless mode with <prompt>
+    #   cclater 1800 "Continue the work in progress"
+    if [ $# -ne 2 ] || ! [[ $1 =~ ^[0-9]+$ ]] || [ -z "$2" ]; then
+        echo "Usage: cclater <seconds> <prompt>"
+        return 1
+    fi
+
+    sleep "$1" && claude --continue -p "$2"
+}
+
 pwclean() {
     find .playwright-mcp -mindepth 1 -delete
 }
